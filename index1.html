@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Slider</title>
+  <style>
+    .slider { width: 400px; height: 250px; position: relative; overflow: hidden; }
+    .slider img { width: 100%; height: 100%; display: none; }
+    .slider img.active { display: block; }
+    button { position: absolute; top: 50%; transform: translateY(-50%); background: #000; color: #fff; border: none; padding: 5px 10px; cursor: pointer; }
+    .prev { left: 5px; }
+    .next { right: 5px; }
+  </style>
+</head>
+<body>
+  <div class="slider">
+    <img src="https://picsum.photos/id/1015/400/250" class="active">
+    <img src="https://picsum.photos/id/1016/400/250">
+    <img src="https://picsum.photos/id/1018/400/250">
+    <button class="prev" onclick="changeSlide(-1)">❮</button>
+    <button class="next" onclick="changeSlide(1)">❯</button>
+  </div>
+
+  <script>
+    let index = 0;
+    const slides = document.querySelectorAll(".slider img");
+
+    function changeSlide(n) {
+      slides[index].classList.remove("active");
+      index = (index + n + slides.length) % slides.length;
+      slides[index].classList.add("active");
+    }
+  </script>
+</body>
+</html>
